@@ -1,92 +1,68 @@
-// learning.js
+// Collapsible behavior
+const collapsibles = document.querySelectorAll(".collapsible");
 
-document.addEventListener("DOMContentLoaded", () => {
-  const resources = [
-    {
-      title: "Cyber Hygiene Tips",
-      desc: "Learn daily digital safety habits to keep yourself protected online.",
-      link: "https://www.cisa.gov/cyber-hygiene",
-      linkText: "Read More"
-    },
-    {
-      title: "Protecting Social Media",
-      desc: "Guide to lock down your Facebook, Instagram, and other platforms.",
-      link: "https://www.facebook.com/help/hacked",
-      linkText: "Facebook Help"
-    },
-    {
-      title: "Safe Browsing 101",
-      desc: "Use secure browsers, avoid shady websites, and stay alert while surfing.",
-      link: "https://www.cyber.gov.au/acsc/view-all-content/publications/stay-smart-online",
-      linkText: "Stay Smart"
-    },
-    {
-      title: "Cyber Tools & Kits",
-      desc: "Explore tools like VirusTotal, Hybrid Analysis, and our own Sizen Toolkit.",
-      link: "https://www.virustotal.com",
-      linkText: "Try Tools"
-    },
-    {
-      title: "Download: Cyber Safety Manual",
-      desc: "A complete PDF guide covering phishing, malware, and account safety.",
-      link: "docs/cyber_safety_manual.pdf",
-      linkText: "📄 Download PDF"
-    },
-    {
-      title: "🎥 Watch: Cyber Awareness Playlist",
-      desc: "Handpicked YouTube videos to boost your cyber IQ.",
-      link: "https://www.youtube.com/playlist?list=PLrNF-MtnddY2YWzWSBlpFh8dbKHTtVjlo",
-      linkText: "Watch Now"
+collapsibles.forEach(btn => {
+  btn.addEventListener("click", function () {
+    this.classList.toggle("active");
+    const content = this.nextElementSibling;
+
+    if (content.style.maxHeight) {
+      content.style.maxHeight = null;
+      content.style.paddingTop = "0";
+      content.style.paddingBottom = "0";
+    } else {
+      content.style.maxHeight = content.scrollHeight + "px";
+      content.style.paddingTop = "12px";
+      content.style.paddingBottom = "12px";
     }
-  ];
-
-  const grid = document.querySelector(".grid");
-  const searchInput = document.createElement("input");
-  searchInput.type = "search";
-  searchInput.placeholder = "Search topics...";
-  searchInput.style = `
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto 25px auto;
-    display: block;
-    padding: 10px 14px;
-    font-size: 1rem;
-    border-radius: 8px;
-    border: 1.5px solid #00bcd4;
-    background: #1f1f1f;
-    color: #eee;
-  `;
-  grid.parentNode.insertBefore(searchInput, grid);
-
-  // Render cards function
-  function renderCards(items) {
-    grid.innerHTML = "";
-    items.forEach((item, i) => {
-      const card = document.createElement("div");
-      card.classList.add("card");
-      card.style.animation = `fadeInUp 0.4s ease forwards`;
-      card.style.animationDelay = `${i * 0.1}s`;
-
-      card.innerHTML = `
-        <h3>${item.title}</h3>
-        <p>${item.desc}</p>
-        <a href="${item.link}" target="_blank">${item.linkText}</a>
-      `;
-
-      grid.appendChild(card);
-    });
-  }
-
-  // Initial render
-  renderCards(resources);
-
-  // Search filter
-  searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase();
-    const filtered = resources.filter(r => 
-      r.title.toLowerCase().includes(query) || 
-      r.desc.toLowerCase().includes(query)
-    );
-    renderCards(filtered);
   });
+});
+
+// Learning resource cards
+const resources = [
+  {
+    title: "🔒 National Cyber Security Centre",
+    description: "বাংলাদেশ সরকারের মূল সাইবার নিরাপত্তা সংস্থা।",
+    url: "https://www.ncc.gov.bd"
+  },
+  {
+    title: "📣 Cyber Crime Reporting",
+    description: "সাইবার অপরাধের অভিযোগ জানাতে অফিসিয়াল পোর্টাল।",
+    url: "https://www.cybercrime.gov.bd"
+  },
+  {
+    title: "🧠 Stay Safe Online",
+    description: "ইউকে ভিত্তিক ডিজিটাল নিরাপত্তা শেখার প্ল্যাটফর্ম।",
+    url: "https://staysafeonline.org"
+  },
+  {
+    title: "🔍 Have I Been Pwned",
+    description: "তোমার ইমেইল বা ডেটা হ্যাক হয়েছে কিনা চেক করো।",
+    url: "https://haveibeenpwned.com"
+  },
+  {
+    title: "🛡️ VirusTotal",
+    description: "ফাইল বা লিংক স্ক্যান করে ভাইরাস চেক করো।",
+    url: "https://www.virustotal.com"
+  },
+  {
+    title: "💡 Tech for Teens",
+    description: "শিক্ষার্থীদের জন্য সহজ ভাষায় সাইবার শিক্ষা।",
+    url: "https://cyberteens.org"
+  }
+];
+
+const grid = document.querySelector(".grid");
+
+resources.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h3>${item.title}</h3>
+    <p>${item.description}</p>
+    <a href="${item.url}" target="_blank">Visit</a>
+  `;
+
+  grid.appendChild(card);
 });
