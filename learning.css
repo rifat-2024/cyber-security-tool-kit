@@ -1,0 +1,35 @@
+.about-cyber24, .additional-resources {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #1f1f1f;
+  padding: 25px 30px;
+  border-radius: 14px;
+  box-shadow: 0 0 14px #00bcd466;
+  color: #ddd;
+}
+
+.about-cyber24 h2, .additional-resources h2 {
+  color: #00bcd4;
+  margin-bottom: 20px;
+}
+
+.about-cyber24 ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 15px;
+}
+
+.about-cyber24 ul li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.about-cyber24 a, .additional-resources a {
+  color: #4dd0e1;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.about-cyber24 a:hover, .additional-resources a:hover {
+  text-decoration: underline;
+}

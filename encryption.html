@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic Encryption & Decryption - Sizen Sifen</title>
+  <link rel="stylesheet" href="encryption.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Encryption & Decryption</h1>
+      <button id="toggleTheme">Toggle Dark/Light</button>
+    </header>
+
+    <label for="inputText">Input Text:</label>
+    <textarea id="inputText" rows="5" placeholder="Enter text or encrypted text here..."></textarea>
+
+    <label for="secretKey">Secret Key:</label>
+    <input type="password" id="secretKey" placeholder="Enter secret key" />
+
+    <div class="buttons">
+      <button id="encryptBtn">Encrypt</button>
+      <button id="decryptBtn">Decrypt</button>
+      <button id="copyBtn" title="Copy output to clipboard">Copy Output</button>
+    </div>
+
+    <label for="outputText">Output:</label>
+    <textarea id="outputText" rows="5" readonly placeholder="Output will appear here..."></textarea>
+
+    <div id="spinner" class="spinner hidden"></div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="encryption.js"></script>
+
+</body>
+</html>

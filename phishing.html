@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phishing & Malware Detection - Sizen Sifen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="phishing.css" />
+</head>
+<body>
+
+  <main class="container">
+    <h1>🛡️ Phishing & Malware Detection</h1>
+
+    <label for="inputData">Paste URL or suspicious text:</label>
+    <textarea id="inputData" placeholder="Paste suspicious URL or message here..."></textarea>
+
+    <button id="checkBtn" disabled>Check Now</button>
+
+    <section id="result" class="result hidden">
+      <div class="icon"></div>
+      <div class="message"></div>
+    </section>
+
+  </main>
+
+  <script src="phishing.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #121212;
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  transition: background 0.3s ease;
+}
+.container {
+  max-width: 600px;
+  width: 100%;
+  background: #1f1f1f;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+  user-select: none;
+}
+h1 {
+  font-weight: 600;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #00bcd4;
+  text-align: center;
+}
+label {
+  font-weight: 600;
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 12px;
+  user-select: text;
+}
+textarea {
+  width: 100%;
+  min-height: 140px;
+  border-radius: 12px;
+  border: none;
+  padding: 16px 20px;
+  font-size: 1rem;
+  color: #121212;
+  background: #eee;
+  resize: vertical;
+  transition: box-shadow 0.3s ease;
+}
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 12px #00bcd4;
+}
+button#checkBtn {
+  margin-top: 24px;
+  width: 100%;
+  background: #00bcd4;
+  border: none;
+  color: #121212;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 16px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0,188,212,0.6);
+}
+button#checkBtn:hover:not(:disabled) {
+  background: #0097a7;
+  box-shadow: 0 8px 18px rgba(0,151,167,0.8);
+}
+button#checkBtn:disabled {
+  background: #555;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Result Section */
+.result {
+  margin-top: 32px;
+  padding: 24px 20px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  user-select: text;
+  transition: background-color 0.4s ease;
+}
+.result.hidden {
+  display: none;
+}
+.result.safe {
+  background-color: #43a047;
+  color: #e0f2f1;
+  box-shadow: 0 6px 12px rgba(67,160,71,0.7);
+}
+.result.phishing {
+  background-color: #e53935;
+  color: #ffebee;
+  box-shadow: 0 6px 12px rgba(229,57,53,0.8);
+}
+.result.warning {
+  background-color: #fbc02d;
+  color: #3e2723;
+  box-shadow: 0 6px 12px rgba(251,192,45,0.7);
+}
+.icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.icon.safe {
+  background: url('https://img.icons8.com/ios-filled/50/43a047/checkmark.png') no-repeat center/contain;
+}
+.icon.phishing {
+  background: url('https://img.icons8.com/ios-filled/50/e53935/high-risk.png') no-repeat center/contain;
+}
+.icon.warning {
+  background: url('https://img.icons8.com/ios-filled/50/fbc02d/error.png') no-repeat center/contain;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 20px;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .result {
+    font-size: 1rem;
+  }
+}

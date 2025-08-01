@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sizen Sifen - Dashboard</title>
+  <link rel="stylesheet" href="home.css" />
+  <style>
+    .feature-card.clickable {
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .feature-card.clickable:hover {
+      background-color: #0a74da22;
+      border-color: #0a74da;
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(10,116,218,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .features-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>🛡️ Sizen Sifen</h1>
+      <p>Cyber Security Control Center</p>
+    </div>
+    <div class="header-right">
+      <img src="https://i.ibb.co/T0s3sQZ/user-icon.png" alt="User" />
+      <span class="username">Rifatbin406</span>
+    </div>
+  </header>
+
+  <main class="features-grid">
+    <div class="feature-card clickable" onclick="location.href='encryption.html'">
+      <h3>🔐 Encryption / Decryption</h3>
+      <p>Secure your messages using Sizen Cipher.</p>
+    </div>
+
+    <div class="feature-card clickable" onclick="location.href='phishing.html'">
+      <h3>🛑 Phishing & Malware Detection</h3>
+      <p>Scan & eliminate suspicious threats in real time.</p>
+    </div>
+
+    <div class="feature-card clickable" onclick="location.href='password_checker.html'">
+      <h3>🔒 Password Strength Checker</h3>
+      <p>Test and improve password security instantly.</p>
+    </div>
+
+    <div class="feature-card clickable" onclick="location.href='chatbot.html'">
+      <h3>🤖 AI Cyber Chatbot</h3>
+      <p>Ask security-related questions anytime, 24/7.</p>
+    </div>
+
+    <div class="feature-card clickable" onclick="location.href='support.html'">
+      <h3>📞 Live 24/7 Support</h3>
+      <p>Get real-time help from the Cyber 24 team and report any cyber incident.</p>
+    </div>
+
+    <div class="feature-card clickable" onclick="location.href='learning.html'">
+      <h3>📚 Learning Zone</h3>
+      <p>Explore tutorials, cyber hygiene tips, videos, and tools.</p>
+    </div>
+  </main>
+</body>
+</html>

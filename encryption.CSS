@@ -1,0 +1,163 @@
+:root {
+  --bg-dark: #121212;
+  --text-dark: #eee;
+  --bg-light: #f9f9f9;
+  --text-light: #222;
+  --primary-color: #00bcd4;
+  --error-color: #e53935;
+  --success-color: #43a047;
+  --toast-bg: rgba(0,0,0,0.75);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 20px;
+  transition: background-color 0.3s, color 0.3s;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 600px;
+  width: 100%;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--primary-color);
+}
+
+button#toggleTheme {
+  padding: 6px 12px;
+  cursor: pointer;
+  background: var(--primary-color);
+  border: none;
+  color: #121212;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+textarea, input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  resize: vertical;
+  background-color: #222;
+  color: #eee;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 12px 20px;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  color: #121212;
+  font-weight: bold;
+  cursor: pointer;
+  flex: 1;
+  transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #0097a7;
+}
+
+button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+textarea[readonly] {
+  background-color: #333;
+  color: #ccc;
+  user-select: all;
+}
+
+/* Spinner */
+.spinner {
+  border: 5px solid #ccc;
+  border-top: 5px solid var(--primary-color);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 15px auto;
+  animation: spin 1s linear infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+/* Toast notifications */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--toast-bg);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Light theme */
+body.light-mode {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+body.light-mode textarea,
+body.light-mode input {
+  background-color: #eee;
+  color: #222;
+}
+
+body.light-mode textarea[readonly] {
+  background-color: #ddd;
+  color: #333;
+}
+
+body.light-mode button#toggleTheme {
+  color: #eee;
+  background-color: #121212;
+}
